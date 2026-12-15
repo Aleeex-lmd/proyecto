@@ -439,7 +439,7 @@ apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
   name: mi-proyecto
-  namespace: argocd
+  namespace: gitops
 spec:
   project: default
   source:
@@ -458,3 +458,6 @@ spec:
 ```
 
 ### Prueba uno 
+
+Para la prueba 1 vamos a testear un redmine con postgresql, el repo github con el manifest que vamos a usar es el siguiente: 
+
