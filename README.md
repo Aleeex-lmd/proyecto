@@ -255,49 +255,6 @@ Ahora procederemos a explicar su instalacion:
 * Incluye una variante de depuración del kernel que proporciona un binario sin depurar (*unstripped*), necesario para perfilar el kernel con AutoFDO.
 * **Binder**, el módulo necesario para Waydroid, está activado por defecto y ya configurado en el kernel.
 
-### Evaluacion y Calculos de mejora
-
-Este apartado establece el marco teórico y matemático con el que se cuantificarán las mejoras del kernel de **CachyOS** frente a un kernel Linux convencional. Aquí definimos únicamente las fórmulas y qué mide cada variable; la recogida de datos reales y el cálculo final quedarán enlazados con el bloque de pruebas y validación al final del proyecto, una vez desplegados **Kubernetes** y **ArgoCD** para evaluar el comportamiento del sistema completo bajo carga.
-
-#### 1. Fórmula de mejora porcentual en latencia
-
-Cuando se evalúa un tiempo de espera, la latencia máxima, la latencia media o un percentil alto (`p99`), un valor menor indica mejor respuesta del sistema. La reducción porcentual se calcula mediante:
-
-$$\text{Mejora (\%)} = \frac{L_{\text{base}} - L_{\text{cachyos}}}{L_{\text{base}}} \times 100$$
-
-* **$L_{\text{base}}$:** Valor de referencia medido con el kernel convencional (en $\mu\text{s}$ o $\text{ms}$).
-* **$L_{\text{cachyos}}$:** Valor medido con el kernel de CachyOS bajo las mismas condiciones de prueba.
-
-Un resultado **positivo** indica una reducción porcentual de la latencia frente a la referencia; un valor **negativo** reflejaría un incremento en esa prueba concreta.
-
-#### 2. Fórmula de variación porcentual en rendimiento (*throughput*)
-
-Cuando la métrica prioriza un valor mayor —como operaciones por segundo, peticiones atendidas o tasa de transferencia—, se invierte el orden del numerador para mantener la misma lógica de signo:
-
-$$\text{Variación (\%)} = \frac{R_{\text{cachyos}} - R_{\text{base}}}{R_{\text{base}}} \times 100$$
-
-* **$R_{\text{base}}$:** Rendimiento registrado en el entorno base.
-* **$R_{\text{cachyos}}$:** Rendimiento registrado con el kernel de CachyOS.
-
-Un resultado **positivo** indica ganancia de rendimiento; uno **negativo**, pérdida frente a la línea base.
-
-#### 3. Estabilidad y factor de aceleración
-
-Para complementar los porcentajes anteriores en las pruebas finales, se emplean dos métricas adicionales:
-
-* **Dispersión o *jitter*:** Mide la diferencia entre el valor máximo y el mínimo registrado en una serie de muestras:
-
-$$\text{Jitter} = L_{\text{máx}} - L_{\text{mín}}$$
-
-Cuanto menor sea este valor, más estable y predecible resulta el comportamiento del planificador.
-
-* **Factor de aceleración (*speedup*):** Indica cuántas veces se reduce la latencia respecto al entorno base:
-
-$$S = \frac{L_{\text{base}}}{L_{\text{cachyos}}}$$
-
-Estos cálculos se aplicarán en el apartado final de validación sobre los registros obtenidos en el entorno montado, permitiendo contrastar de forma objetiva el impacto real del kernel en el conjunto de la infraestructura.
-
-
 ## Instalación y configuración de la base
 
 ### 1.1. Verificación del kernel activo
@@ -481,12 +438,12 @@ La aplicacion de argocd sera casi siempre la misma ya que usaremos el mismo esqu
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: <<nombreproyecto>>
+  name: mi-proyecto
   namespace: argocd
 spec:
   project: default
   source:
-    repoURL: <<urlrepogithub>>
+    repoURL: https://github.com/TU_USUARIO/TU_REPO.git
     targetRevision: main
     path: manifests
   destination:
