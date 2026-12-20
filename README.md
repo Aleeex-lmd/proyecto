@@ -1,11 +1,5 @@
 # Diseño e Implementación de una Infraestructura de Despliegue Continuo con GitOps y ArgoCD en Kubernetes (K8s) sobre una Base No Convencional y un Kernel Optimizado de Baja Latencia
 
-## Indice
-
-
----
-
-
 ## Introducción
 
 ### Introducción al sistema operativo
@@ -432,23 +426,23 @@ Entra en `https://localhost:8443` con `admin` y la contraseña obtenida.
 
 ### Configuracion de la aplicación ArgoCd
 
-La aplicacion de argocd sera casi siempre la misma ya que usaremos el mismo esquema para todos los repositorios, esto se podia hacer de forma grafica pero nosotros lo haremos con el yaml que es mucho más rapido, no quedara asi:
+La aplicacion de argocd sera casi siempre la misma ya que usaremos el mismo esquema para todos los repositorios, esto se podia hacer de forma grafica pero nosotros lo haremos con el yaml que es mucho más rapido, nos quedara asi:
 
 ```yaml
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
   name: mi-proyecto
-  namespace: gitops
+  namespace: argocd
 spec:
   project: default
   source:
-    repoURL: https://github.com/TU_USUARIO/TU_REPO.git
+    repoURL: https://github.com/cubataslover/Redmine.git
     targetRevision: main
     path: manifests
   destination:
     server: https://kubernetes.default.svc
-    namespace: default
+    namespace: gitops
   syncPolicy:
     automated:
       prune: true
@@ -457,7 +451,12 @@ spec:
       - CreateNamespace=true
 ```
 
-### Prueba uno 
+### Prueba  
 
-Para la prueba 1 vamos a testear un redmine con postgresql, el repo github con el manifest que vamos a usar es el siguiente: 
+Al crear la aplicacion se crearia el resto instantaneamente y ya tendriamos acceso a Redmine mediante el puerto que hemos especificado
 
+![alt text](image.png)
+
+Ya estaria todo correcto para usarse, ademas si queremos que tenga acceso a internet lo podemos hacer con cloudfare que nos crea un tunel para poder acceder a nuestra web desde internet
+
+![alt text](image2.png)
