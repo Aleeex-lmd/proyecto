@@ -455,8 +455,8 @@ spec:
 
 Al crear la aplicacion se crearia el resto instantaneamente y ya tendriamos acceso a Redmine mediante el puerto que hemos especificado
 
-![alt text](image.png)
+![alt text](img/image.png)
 
 Ya estaria todo correcto para usarse, ademas si queremos que tenga acceso a internet lo podemos hacer con cloudfare que nos crea un tunel para poder acceder a nuestra web desde internet
 
-![alt text](image2.png)
+![alt text](img/image2.png)
